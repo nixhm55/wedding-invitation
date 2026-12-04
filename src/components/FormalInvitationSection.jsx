@@ -60,7 +60,7 @@ export function FormalInvitationSection({ formalInvitation }) {
       ref={sectionRef}
       id="formal-invitation-section"
       aria-label="Formal wedding invitation"
-      className="@container relative w-full overflow-x-clip px-8 py-[18cqi] text-center"
+      className="@container relative w-full overflow-x-clip px-8 pt-[18cqi] pb-[10cqi] text-center"
     >
       <div className="mx-auto flex max-w-[92%] flex-col items-center">
         <p

@@ -13,7 +13,7 @@ export function CurtainHero({
   return (
     <section
       aria-label="Wedding invitation hero"
-      className="relative flex min-h-[205cqi] w-full flex-col justify-between"
+      className="relative z-20 flex min-h-[205cqi] w-full flex-col justify-between"
     >
       {/* LAYER 0 (VERY BACK): 3D Hand-Embroidered French Chateau Villa shifted down so only the top of the roses peeks at 100dvh */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex translate-y-[14%] items-end justify-center">

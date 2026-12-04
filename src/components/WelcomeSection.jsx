@@ -49,7 +49,7 @@ export function WelcomeSection({ welcome }) {
       ref={sectionRef}
       id="welcome-section"
       aria-label="Welcome message"
-      className="@container relative mt-[13.5%] w-full overflow-x-clip"
+      className="@container relative z-10 mt-[12.2%] w-full overflow-x-clip"
     >
       {/* Unified Page 2 3D Hand-Embroidery Tapestry */}
       <div className="relative w-full">

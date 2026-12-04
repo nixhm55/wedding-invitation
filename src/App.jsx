@@ -8,6 +8,7 @@ import { CurtainHero } from './components/CurtainHero';
 import { WelcomeSection } from './components/WelcomeSection';
 import { CountdownSection } from './components/CountdownSection';
 import { FormalInvitationSection } from './components/FormalInvitationSection';
+import { CeremonySection } from './components/CeremonySection';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -371,6 +372,8 @@ export default function App() {
           <CountdownSection wedding={invitationData.wedding} />
 
           <FormalInvitationSection formalInvitation={invitationData.formalInvitation} />
+
+          <CeremonySection />
         </div>
       </main>
     </div>
