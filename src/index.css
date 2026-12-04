@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --linen-ivory: #f3ede4;
+    --linen-outer: #e7dfd3;
+    --sage-dark: #5e6d60;
+    --sage-light: #7f8f80;
+    --antique-gold: #c5a059;
+    --ink-charcoal: #3a3532;
+    --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  }
+
+  html {
+    color-scheme: light only;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    background-color: var(--linen-outer);
+    color: #1f1c19;
+    font-family: var(--font-editorial);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+    background-color: var(--linen-outer);
+  }
+}
+
+.linen-canvas {
+  background-color: #f1e9d8;
+  background-image: url('/page1/linen-texture.webp');
+  background-repeat: repeat;
+  background-size: 160px 96px;
+}
+
+.outer-linen-bg {
+  background-color: var(--linen-outer);
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(255, 252, 247, 0.45), rgba(215, 205, 190, 0.35)),
+    url('/page1/linen-texture.webp');
+  background-repeat: repeat;
+  background-size: auto, 280px 280px;
+}
+
+/* Exact 50/50 horizontal split utilities for zero-gap door and curtain symmetry */
+.split-left {
+  clip-path: inset(0 50% 0 0);
+}
+
+.split-right {
+  clip-path: inset(0 0 0 50%);
+}
+
+/* GPU-composited tactile cues */
+@keyframes sealBreathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.028);
+  }
+}
+
+@keyframes sealShimmer {
+  0% {
+    transform: translate3d(-130%, -130%, 0) rotate(28deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.48;
+  }
+  55% {
+    transform: translate3d(130%, 130%, 0) rotate(28deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(130%, 130%, 0) rotate(28deg);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+    opacity: 1;
+  }
+}
+
+.animate-seal-breathe {
+  animation: sealBreathe 3.4s ease-in-out infinite;
+}
+
+.animate-seal-shimmer {
+  animation: sealShimmer 4.4s ease-in-out infinite;
+}
+
+.animate-scroll-float {
+  animation: scrollFloat 2.4s ease-in-out infinite;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-seal-breathe,
+  .animate-seal-shimmer,
+  .animate-scroll-float {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "couple": {
+    "firstName": "Groom",
+    "secondName": "Bride",
+    "conjunction": "&",
+    "monogram": "G&B",
+    "fullNames": "Groom & Bride"
+  },
+  "wedding": {
+    "dateDisplay": "June 12, 2027",
+    "isoDate": "2027-06-12T17:00:00+02:00",
+    "venue": "Château de Belvent",
+    "location": "Gevrey-Chambertin, Bourgogne"
+  },
+  "hero": {
+    "tapHint": "Tap seal to open",
+    "scrollCueLabel": "Scroll to explore"
+  },
+  "welcome": {
+    "titleLine1": "Welcome",
+    "titleLine2": "to our wedding",
+    "message": "We are so excited to celebrate this magical day with you, surrounded by those we love."
+  },
+  "stage3Placeholder": {
+    "kicker": "Countdown",
+    "subtitle": "Continuous tapestry ready for Stage 3"
+  }
+}
