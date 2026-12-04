@@ -29,10 +29,8 @@ export default function App() {
   const sealWrapperRef = useRef(null);
   const hintRef = useRef(null);
 
-  const closedCurtainLeftRef = useRef(null);
-  const closedCurtainRightRef = useRef(null);
-  const openCurtainLeftRef = useRef(null);
-  const openCurtainRightRef = useRef(null);
+  const curtainCanvasRef = useRef(null);
+  const curtainProgressRef = useRef({ value: 0 });
 
   const heroFirstNameRef = useRef(null);
   const heroAmpersandRef = useRef(null);
@@ -51,25 +49,10 @@ export default function App() {
 
   // Set initial GSAP states once on mount so React re-renders never overwrite animated styles
   useLayoutEffect(() => {
+    curtainProgressRef.current.value = 0;
+    curtainCanvasRef.current?.draw(0);
+
     const ctx = gsap.context(() => {
-      gsap.set(openCurtainLeftRef.current, {
-        opacity: 0,
-        xPercent: 18,
-        scaleX: 1.18,
-        rotation: -1.8,
-      });
-      gsap.set(openCurtainRightRef.current, {
-        opacity: 0,
-        xPercent: -18,
-        scaleX: 1.18,
-        rotation: 1.8,
-      });
-      gsap.set([closedCurtainLeftRef.current, closedCurtainRightRef.current], {
-        opacity: 1,
-        xPercent: 0,
-        scaleX: 1,
-        rotation: 0,
-      });
       gsap.set(
         [
           heroFirstNameRef.current,
@@ -150,18 +133,15 @@ export default function App() {
         duration: 0.45,
         ease: 'power1.out',
       })
-        .set([closedCurtainLeftRef.current, closedCurtainRightRef.current], {
-          opacity: 0,
-        })
         .to(
-          [openCurtainLeftRef.current, openCurtainRightRef.current],
+          curtainProgressRef.current,
           {
-            opacity: 1,
-            xPercent: 0,
-            scaleX: 1,
-            rotation: 0,
+            value: 1,
             duration: 0.45,
             ease: 'power1.out',
+            onUpdate: () => {
+              curtainCanvasRef.current?.draw(curtainProgressRef.current.value);
+            },
           },
           '-=0.25'
         )
@@ -248,54 +228,18 @@ export default function App() {
         },
         1.55
       )
-      // 3. Automatic slow-motion pearl curtain sweep once the pulled doors clear the center
+      // 3. Real-time cloth-pinch pull animation: the closed curtain itself pinches at the waist and pulls open
       .to(
-        closedCurtainLeftRef.current,
+        curtainProgressRef.current,
         {
-          xPercent: -34,
-          scaleX: 0.44,
-          rotation: 2.2,
-          opacity: 0,
-          duration: 2.3,
+          value: 1,
+          duration: 2.55,
           ease: 'power2.inOut',
+          onUpdate: () => {
+            curtainCanvasRef.current?.draw(curtainProgressRef.current.value);
+          },
         },
         2.05
-      )
-      .to(
-        closedCurtainRightRef.current,
-        {
-          xPercent: 34,
-          scaleX: 0.44,
-          rotation: -2.2,
-          opacity: 0,
-          duration: 2.3,
-          ease: 'power2.inOut',
-        },
-        2.05
-      )
-      .to(
-        openCurtainLeftRef.current,
-        {
-          xPercent: 0,
-          scaleX: 1,
-          rotation: 0,
-          opacity: 1,
-          duration: 2.4,
-          ease: 'sine.out',
-        },
-        2.18
-      )
-      .to(
-        openCurtainRightRef.current,
-        {
-          xPercent: 0,
-          scaleX: 1,
-          rotation: 0,
-          opacity: 1,
-          duration: 2.4,
-          ease: 'sine.out',
-        },
-        2.18
       )
       // Unlock scrolling early as soon as the 2nd curtain starts parting!
       .call(
@@ -357,10 +301,7 @@ export default function App() {
           <CurtainHero
             couple={invitationData.couple}
             wedding={invitationData.wedding}
-            closedCurtainLeftRef={closedCurtainLeftRef}
-            closedCurtainRightRef={closedCurtainRightRef}
-            openCurtainLeftRef={openCurtainLeftRef}
-            openCurtainRightRef={openCurtainRightRef}
+            curtainCanvasRef={curtainCanvasRef}
             heroFirstNameRef={heroFirstNameRef}
             heroAmpersandRef={heroAmpersandRef}
             heroSecondNameRef={heroSecondNameRef}

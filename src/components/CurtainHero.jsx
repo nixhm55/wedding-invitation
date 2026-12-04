@@ -1,10 +1,9 @@
+import { CurtainClothCanvas } from './CurtainClothCanvas';
+
 export function CurtainHero({
   couple,
   wedding,
-  closedCurtainLeftRef,
-  closedCurtainRightRef,
-  openCurtainLeftRef,
-  openCurtainRightRef,
+  curtainCanvasRef,
   heroFirstNameRef,
   heroAmpersandRef,
   heroSecondNameRef,
@@ -15,7 +14,7 @@ export function CurtainHero({
       aria-label="Wedding invitation hero"
       className="relative z-20 flex min-h-[205cqi] w-full flex-col justify-between"
     >
-      {/* LAYER 0 (VERY BACK): 3D Hand-Embroidered French Chateau Villa shifted down so only the top of the roses peeks at 100dvh */}
+      {/* LAYER 0 (VERY BACK): 3D Hand-Embroidered French Chateau Villa */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex translate-y-[14%] items-end justify-center">
         <img
           src="/page1/chateau-villa.webp"
@@ -25,7 +24,7 @@ export function CurtainHero({
         />
       </div>
 
-      {/* LAYER 1 (OVER THE PHOTO): Smooth Full-Height Ambient Shadow — fades to 0% transparent so ZERO line */}
+      {/* LAYER 1 (OVER THE PHOTO): Smooth Full-Height Ambient Shadow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10"
@@ -35,83 +34,20 @@ export function CurtainHero({
         }}
       />
 
-      {/* LAYER 2 (OVER PHOTO & SHADOW — locked to container width so curtains never shift on scroll/resize) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[112cqi]">
-        {/* Open Tied-Back Left Curtain — slimmer (33%), pinned flush left, realistic 3D shadow cast OVER the scene */}
-        <div
-          ref={openCurtainLeftRef}
-          className="absolute -top-[2%] left-0 h-full w-[33%] origin-top-left will-change-transform"
-        >
-          <img
-            src="/curtains/curtains-open-left.webp"
-            alt=""
-            draggable={false}
-            className="h-full w-full object-fill"
-            style={{
-              filter:
-                'drop-shadow(9px 14px 16px rgba(38, 28, 20, 0.34)) drop-shadow(2px 4px 6px rgba(38, 28, 20, 0.2))',
-            }}
-          />
-        </div>
+      {/* LAYER 2 (CURTAINS): Bottom pearl hem reaches cleanly down to the chateau roof peak (118cqi) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[118cqi]">
+        {/* Real-time 60fps Cloth-Pinch Curtain Canvas (deforms left.webp & right.webp directly) */}
+        <CurtainClothCanvas ref={curtainCanvasRef} />
 
-        {/* Open Tied-Back Right Curtain — slimmer (33%), pinned flush right, realistic 3D shadow cast OVER the scene */}
-        <div
-          ref={openCurtainRightRef}
-          className="absolute -top-[2%] right-0 h-full w-[33%] origin-top-right will-change-transform"
-        >
-          <img
-            src="/curtains/curtains-open-right.webp"
-            alt=""
-            draggable={false}
-            className="h-full w-full object-fill"
-            style={{
-              filter:
-                'drop-shadow(-9px 14px 16px rgba(38, 28, 20, 0.34)) drop-shadow(-2px 4px 6px rgba(38, 28, 20, 0.2))',
-            }}
-          />
-        </div>
-
-        {/* Closed Left Curtain Panel — pinned flush left to exact 50% center */}
-        <div
-          ref={closedCurtainLeftRef}
-          className="absolute top-0 left-0 h-full w-[50.3%] origin-top-left will-change-transform"
-        >
-          <img
-            src="/curtains/curtains-closed-left.webp"
-            alt=""
-            draggable={false}
-            className="h-full w-full object-fill"
-            style={{
-              filter: 'drop-shadow(0 10px 14px rgba(38, 28, 20, 0.24))',
-            }}
-          />
-        </div>
-
-        {/* Closed Right Curtain Panel — pinned flush right to exact 50% center */}
-        <div
-          ref={closedCurtainRightRef}
-          className="absolute top-0 right-0 h-full w-[50.3%] origin-top-right will-change-transform"
-        >
-          <img
-            src="/curtains/curtains-closed-right.webp"
-            alt=""
-            draggable={false}
-            className="h-full w-full object-fill"
-            style={{
-              filter: 'drop-shadow(0 10px 14px rgba(38, 28, 20, 0.24))',
-            }}
-          />
-        </div>
-
-        {/* Top 3-Swag Pearl Valance — raised upward so only the graceful U-swags & pearls drape cleanly */}
+        {/* Top 3-Swag Puffy Woven-Linen Pearl Valance — raised higher so only the graceful 3 U-swags show */}
         <img
-          src="/curtains/curtains-valance.webp"
+          src="/curtains/valance.webp"
           alt=""
           draggable={false}
-          className="absolute inset-x-0 top-0 z-30 h-auto w-full -translate-y-[32%] object-contain object-top"
+          className="absolute inset-x-0 top-0 z-30 h-auto w-full -translate-y-[26%] object-contain object-top"
           style={{
             filter:
-              'drop-shadow(0 10px 14px rgba(38, 28, 20, 0.32)) drop-shadow(0 3px 5px rgba(38, 28, 20, 0.2))',
+              'drop-shadow(0 10px 14px rgba(38, 28, 20, 0.3)) drop-shadow(0 3px 5px rgba(38, 28, 20, 0.18))',
           }}
         />
       </div>
