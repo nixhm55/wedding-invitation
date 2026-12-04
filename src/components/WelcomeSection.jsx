@@ -54,7 +54,7 @@ export function WelcomeSection({ welcome }) {
       {/* Unified Page 2 3D Hand-Embroidery Tapestry */}
       <div className="relative w-full">
         <img
-          src="/page2/welcome-tapestry.webp"
+          src="/mobile/page2/welcome-tapestry.webp"
           alt="3D hand-embroidered wisteria, pearl chains, climbing rose vines, kissing white swans, and mint-pearl border"
           draggable={false}
           className="block h-auto w-full object-contain"

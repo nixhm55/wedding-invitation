@@ -42,7 +42,7 @@ export function OpeningDoors({
         }}
       >
         <img
-          src="/page1/doors-closed.png"
+          src="/mobile/page1/doors-closed.webp"
           alt=""
           draggable={false}
           className="h-full w-[200%] max-w-none object-cover object-left"
@@ -70,7 +70,7 @@ export function OpeningDoors({
         }}
       >
         <img
-          src="/page1/doors-closed.png"
+          src="/mobile/page1/doors-closed.webp"
           alt=""
           draggable={false}
           className="h-full w-[200%] max-w-none -translate-x-1/2 object-cover object-right"
@@ -105,7 +105,7 @@ export function OpeningDoors({
         >
           <div className="relative w-full">
             <img
-              src="/page1/crest-seal.webp"
+              src="/mobile/page1/crest-seal.webp"
               alt="3D embossed ivory and antique gold crest seal"
               draggable={false}
               className="block h-auto w-full"

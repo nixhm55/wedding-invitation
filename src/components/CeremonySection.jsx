@@ -7,7 +7,7 @@ export function CeremonySection() {
     >
       <div className="relative w-full">
         <img
-          src="/page%204/1.webp"
+          src="/mobile/page%204/1.webp"
           alt="3D hand-embroidered scalloped lace frame with corner roses, purple wisteria, pearl swags, and bottom floral garland"
           draggable={false}
           className="block h-auto w-full object-contain"

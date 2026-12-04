@@ -39,7 +39,7 @@
 
 .linen-canvas {
   background-color: #f1e9d8;
-  background-image: url('/page1/linen-texture.webp');
+  background-image: url('/mobile/page1/linen-texture.webp');
   background-repeat: repeat;
   background-size: 160px 96px;
 }
@@ -48,7 +48,7 @@
   background-color: var(--linen-outer);
   background-image:
     radial-gradient(circle at 50% 20%, rgba(255, 252, 247, 0.45), rgba(215, 205, 190, 0.35)),
-    url('/page1/linen-texture.webp');
+    url('/mobile/page1/linen-texture.webp');
   background-repeat: repeat;
   background-size: auto, 280px 280px;
 }

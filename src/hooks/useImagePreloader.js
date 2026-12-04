@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 
 const STAGE1_ASSETS = [
-  '/page1/linen-texture.webp',
-  '/page1/doors-closed.png',
-  '/page1/crest-seal.webp',
-  '/curtains/valance.webp',
-  '/curtains/left.webp',
-  '/curtains/right.webp',
-  '/page1/chateau-villa.webp',
+  '/mobile/page1/linen-texture.webp',
+  '/mobile/page1/doors-closed.webp',
+  '/mobile/page1/crest-seal.webp',
+  '/mobile/curtains/valance.webp',
+  '/mobile/curtains/left.webp',
+  '/mobile/curtains/right.webp',
+  '/mobile/page1/chateau-villa.webp',
 ];
 
 function preloadImage(src) {

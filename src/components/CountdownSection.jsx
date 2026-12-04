@@ -96,7 +96,7 @@ export function CountdownSection({ wedding }) {
       <div className="relative w-full">
         {/* Page 3 3D Embroidered Wisteria, Pearl Medallions & Mint-Bead Footer Tapestry */}
         <img
-          src="/page%203/1.webp"
+          src="/mobile/page%203/1.webp"
           alt="3D embroidered countdown pearl medallions framed by wisteria, pearl swags, and mint-bead rose border"
           draggable={false}
           className="block h-auto w-full object-contain"

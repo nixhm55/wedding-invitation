@@ -277,8 +277,8 @@ export const CurtainClothCanvas = forwardRef(function CurtainClothCanvas(_, ref)
     let rafId = null;
 
     Promise.all([
-      loadAndDecodeImage('/curtains/left.webp'),
-      loadAndDecodeImage('/curtains/right.webp'),
+      loadAndDecodeImage('/mobile/curtains/left.webp'),
+      loadAndDecodeImage('/mobile/curtains/right.webp'),
     ])
       .then(([leftImg, rightImg]) => {
         if (!active) return;

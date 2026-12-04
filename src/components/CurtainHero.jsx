@@ -17,7 +17,7 @@ export function CurtainHero({
       {/* LAYER 0 (VERY BACK): 3D Hand-Embroidered French Chateau Villa with soft top fade so zero seam line ever appears */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex translate-y-[14%] items-end justify-center">
         <img
-          src="/page1/chateau-villa.webp"
+          src="/mobile/page1/chateau-villa.webp"
           alt="3D hand-embroidered French chateau with wisteria, stone fountain, cypress trees, and roses"
           draggable={false}
           loading="eager"
@@ -47,7 +47,7 @@ export function CurtainHero({
 
         {/* Top 3-Swag Puffy Woven-Linen Pearl Valance — raised higher so only the graceful 3 U-swags show */}
         <img
-          src="/curtains/valance.webp"
+          src="/mobile/curtains/valance.webp"
           alt=""
           draggable={false}
           loading="eager"
