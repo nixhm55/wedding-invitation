@@ -14,13 +14,19 @@ export function CurtainHero({
       aria-label="Wedding invitation hero"
       className="relative z-20 flex min-h-[205cqi] w-full flex-col justify-between"
     >
-      {/* LAYER 0 (VERY BACK): 3D Hand-Embroidered French Chateau Villa */}
+      {/* LAYER 0 (VERY BACK): 3D Hand-Embroidered French Chateau Villa with soft top fade so zero seam line ever appears */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex translate-y-[14%] items-end justify-center">
         <img
           src="/page1/chateau-villa.webp"
           alt="3D hand-embroidered French chateau with wisteria, stone fountain, cypress trees, and roses"
           draggable={false}
+          loading="eager"
+          decoding="sync"
           className="block h-auto w-full object-contain object-bottom"
+          style={{
+            maskImage: 'linear-gradient(to bottom, transparent 0%, black 14%, black 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 14%, black 100%)',
+          }}
         />
       </div>
 
@@ -34,9 +40,9 @@ export function CurtainHero({
         }}
       />
 
-      {/* LAYER 2 (CURTAINS): Bottom pearl hem reaches cleanly down to the chateau roof peak (118cqi) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[118cqi]">
-        {/* Real-time 60fps Cloth-Pinch Curtain Canvas (deforms left.webp & right.webp directly) */}
+      {/* LAYER 2 (CURTAINS): Extra 6% transparent bottom room prevents Safari drop-shadow clipping */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[125.5cqi]">
+        {/* Real-time 60fps Cloth-Pinch Curtain Canvas (draws curtain in top 94% = 118cqi) */}
         <CurtainClothCanvas ref={curtainCanvasRef} />
 
         {/* Top 3-Swag Puffy Woven-Linen Pearl Valance — raised higher so only the graceful 3 U-swags show */}
@@ -44,10 +50,12 @@ export function CurtainHero({
           src="/curtains/valance.webp"
           alt=""
           draggable={false}
+          loading="eager"
+          decoding="sync"
           className="absolute inset-x-0 top-0 z-30 h-auto w-full -translate-y-[26%] object-contain object-top"
           style={{
             filter:
-              'drop-shadow(0 10px 14px rgba(38, 28, 20, 0.3)) drop-shadow(0 3px 5px rgba(38, 28, 20, 0.18))',
+              'drop-shadow(0 12px 16px rgba(34, 24, 16, 0.34)) drop-shadow(0 4px 6px rgba(34, 24, 16, 0.2))',
           }}
         />
       </div>

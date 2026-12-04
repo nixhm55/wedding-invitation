@@ -3,6 +3,8 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 const SLICES = 220;
 // Lower-third tie-back waist matching the reference (long graceful upper drape, petite lower tail)
 const WAIST_CENTER = 0.65;
+// Reserve 6% transparent breathing room at bottom of canvas so Safari never clips drop-shadow at canvas edge
+const CURTAIN_HEIGHT_RATIO = 0.94;
 
 function smoothstep(t) {
   const clamped = Math.max(0, Math.min(1, t));
@@ -27,16 +29,11 @@ function getPanelWidthFraction(v, p) {
   let lower = 0;
   if (v > WAIST_CENTER) {
     const t = (v - WAIST_CENTER) / (1 - WAIST_CENTER);
-    // Smooth S-bell curve that flares out and gently rounds off at the very bottom hem
     lower = Math.sin(t * Math.PI * 0.62);
   }
 
-  // Exact reference silhouette:
-  // top = 0.35, cinched waist = 0.068, petite bell tail = 0.16
   const openWidth = 0.068 + 0.282 * upper + 0.092 * lower;
 
-  // Waist leads the pull first (creating the graceful diamond < > opening),
-  // while upper drape and petite bottom tail follow smoothly
   const easeWaist = smoothstep(p * 1.18);
   const easeEdge = smoothstep((p - 0.09) / 0.91);
   const blend = waist * easeWaist + (1 - waist) * easeEdge;
@@ -51,7 +48,8 @@ function getPanelWidthFraction(v, p) {
 function buildRealPearlSprite(leftImg) {
   const srcW = leftImg.naturalWidth;
   const srcH = leftImg.naturalHeight;
-  // On left.webp (669x1273), the vertical pearl column runs flush along the right edge (~3.2% width)
+  if (!srcW || !srcH) return null;
+
   const pearlSize = Math.max(14, Math.round(srcW * 0.032));
   const sx = Math.max(0, srcW - pearlSize);
   const sy = Math.round(srcH * 0.48);
@@ -64,7 +62,6 @@ function buildRealPearlSprite(leftImg) {
 
   const r = pearlSize / 2;
 
-  // Circular clip around the real photographic pearl
   sctx.save();
   sctx.beginPath();
   sctx.arc(r, r, r * 0.96, 0, Math.PI * 2);
@@ -81,13 +78,12 @@ function buildRealPearlSprite(leftImg) {
     r * 0.7,
     r * 0.55
   );
-  shine.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
-  shine.addColorStop(0.4, 'rgba(255, 252, 246, 0.28)');
+  shine.addColorStop(0, 'rgba(255, 255, 255, 0.82)');
+  shine.addColorStop(0.4, 'rgba(255, 252, 246, 0.3)');
   shine.addColorStop(1, 'rgba(255, 255, 255, 0)');
   sctx.fillStyle = shine;
   sctx.fillRect(0, 0, pearlSize, pearlSize);
 
-  // Crisp subtle rim shadow for 3D depth
   const rim = sctx.createRadialGradient(r, r, r * 0.62, r, r, r);
   rim.addColorStop(0, 'rgba(0, 0, 0, 0)');
   rim.addColorStop(1, 'rgba(65, 52, 38, 0.28)');
@@ -106,7 +102,6 @@ function drawPearlTieBack(ctx, pearlSprite, side, W, waistY, waistW, tieAlpha) {
   if (tieAlpha <= 0.01 || !pearlSprite) return;
 
   const isLeft = side === 'left';
-  // Match exact scale of the curtain's own edge pearls
   const pearlD = Math.max(5.5, W * 0.0185);
   const bandPearls = 5;
 
@@ -125,22 +120,44 @@ function drawPearlTieBack(ctx, pearlSprite, side, W, waistY, waistW, tieAlpha) {
     endX,
     waistY + pearlD * 0.2
   );
-  ctx.strokeStyle = 'rgba(42, 31, 22, 0.28)';
+  ctx.strokeStyle = 'rgba(42, 31, 22, 0.3)';
   ctx.lineWidth = pearlD * 0.95;
   ctx.lineCap = 'round';
   ctx.stroke();
 
-  // Stamp real photographic pearls tightly side-by-side along the cinched tie-back curve
   for (let i = 0; i < bandPearls; i++) {
     const t = i / (bandPearls - 1);
     const px = startX + (endX - startX) * t;
-    // Slight natural diagonal drape down toward the inner knot
     const py = waistY - pearlD * 0.2 + t * pearlD * 0.42 + Math.sin(t * Math.PI) * pearlD * 0.22;
 
     ctx.drawImage(pearlSprite, px - pearlD / 2, py - pearlD / 2, pearlD, pearlD);
   }
 
   ctx.restore();
+}
+
+function loadAndDecodeImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+
+    const finish = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {}).finally(() => resolve(img));
+      } else {
+        resolve(img);
+      }
+    };
+
+    img.onload = finish;
+    img.onerror = reject;
+    img.src = src;
+
+    // Handle images already decoded in browser cache (critical for Safari first load)
+    if (img.complete && img.naturalWidth > 0) {
+      finish();
+    }
+  });
 }
 
 export const CurtainClothCanvas = forwardRef(function CurtainClothCanvas(_, ref) {
@@ -172,12 +189,12 @@ export const CurtainClothCanvas = forwardRef(function CurtainClothCanvas(_, ref)
     ctx.clearRect(0, 0, rect.width, rect.height);
 
     const W = rect.width;
-    const H = rect.height;
+    const curtainBaseH = rect.height * CURTAIN_HEIGHT_RATIO;
     const p = Math.max(0, Math.min(1, progress));
 
     // Gentle upward hem lift as the curtain gathers sideways into the lower-third tie-back
-    const hemLift = p * 0.025 * H;
-    const effectiveH = H - hemLift;
+    const hemLift = p * 0.025 * curtainBaseH;
+    const effectiveH = curtainBaseH - hemLift;
 
     const srcLeftW = left.naturalWidth;
     const srcLeftH = left.naturalHeight;
@@ -203,10 +220,7 @@ export const CurtainClothCanvas = forwardRef(function CurtainClothCanvas(_, ref)
       const dy = (i / SLICES) * effectiveH;
       const dh = sliceDstH + overlap;
 
-      // Left curtain: pinned at x = 0, inner pearl edge curves smoothly at x = panelW
       ctx.drawImage(left, 0, syL, srcLeftW, shL, 0, dy, panelW + seamPad, dh);
-
-      // Right curtain: pinned at x = W, inner pearl edge curves smoothly at x = W - panelW
       ctx.drawImage(
         right,
         0,
@@ -260,23 +274,23 @@ export const CurtainClothCanvas = forwardRef(function CurtainClothCanvas(_, ref)
 
   useEffect(() => {
     let active = true;
-    const leftImg = new Image();
-    const rightImg = new Image();
-    let loadedCount = 0;
+    let rafId = null;
 
-    const onImgLoad = () => {
-      loadedCount += 1;
-      if (loadedCount === 2 && active) {
+    Promise.all([
+      loadAndDecodeImage('/curtains/left.webp'),
+      loadAndDecodeImage('/curtains/right.webp'),
+    ])
+      .then(([leftImg, rightImg]) => {
+        if (!active) return;
         const pearlSprite = buildRealPearlSprite(leftImg);
         imagesRef.current = { left: leftImg, right: rightImg, pearlSprite, loaded: true };
         renderFrame(progressRef.current);
-      }
-    };
-
-    leftImg.onload = onImgLoad;
-    rightImg.onload = onImgLoad;
-    leftImg.src = '/curtains/left.webp';
-    rightImg.src = '/curtains/right.webp';
+        // Guarantee paint on Safari first frame after layout settles
+        rafId = requestAnimationFrame(() => {
+          if (active) renderFrame(progressRef.current);
+        });
+      })
+      .catch(() => {});
 
     const canvas = canvasRef.current;
     let observer;
@@ -289,6 +303,7 @@ export const CurtainClothCanvas = forwardRef(function CurtainClothCanvas(_, ref)
 
     return () => {
       active = false;
+      if (rafId !== null) cancelAnimationFrame(rafId);
       if (observer) observer.disconnect();
     };
   }, []);
@@ -300,7 +315,7 @@ export const CurtainClothCanvas = forwardRef(function CurtainClothCanvas(_, ref)
       className="pointer-events-none absolute inset-0 h-full w-full"
       style={{
         filter:
-          'drop-shadow(0 10px 14px rgba(38, 28, 20, 0.28)) drop-shadow(0 3px 5px rgba(38, 28, 20, 0.16))',
+          'drop-shadow(0 12px 18px rgba(34, 24, 16, 0.34)) drop-shadow(0 4px 7px rgba(34, 24, 16, 0.2))',
       }}
     />
   );
