@@ -7,8 +7,10 @@ import { OpeningDoors } from './components/OpeningDoors';
 import { CurtainHero } from './components/CurtainHero';
 import { WelcomeSection } from './components/WelcomeSection';
 import { CountdownSection } from './components/CountdownSection';
+import { FormalInvitationSection } from './components/FormalInvitationSection';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function App() {
   const assetsReady = useImagePreloader();
@@ -318,7 +320,7 @@ export default function App() {
   }, [isOpening]);
 
   return (
-    <div ref={rootRef} className="outer-linen-bg min-h-[100dvh] w-full">
+    <div ref={rootRef} className="outer-linen-bg min-h-[100svh] w-full">
       {/* Minimal Linen Preloader */}
       <div
         aria-hidden={assetsReady}
@@ -333,7 +335,7 @@ export default function App() {
       </div>
 
       {/* Continuous Responsive Tapestry Frame: 100% edge-to-edge on all phones and tablets, centered portrait on laptops/desktops */}
-      <main className="linen-canvas relative mx-auto min-h-[100dvh] w-full overflow-x-clip shadow-[0_0_54px_rgba(58,53,50,0.14)] xl:max-w-[460px]">
+      <main className="linen-canvas relative mx-auto min-h-[100svh] w-full overflow-x-clip shadow-[0_0_54px_rgba(58,53,50,0.14)] xl:max-w-[460px]">
         {!doorsCleared && (
           <OpeningDoors
             monogram={invitationData.couple.monogram}
@@ -350,22 +352,26 @@ export default function App() {
           />
         )}
 
-        <CurtainHero
-          couple={invitationData.couple}
-          wedding={invitationData.wedding}
-          closedCurtainLeftRef={closedCurtainLeftRef}
-          closedCurtainRightRef={closedCurtainRightRef}
-          openCurtainLeftRef={openCurtainLeftRef}
-          openCurtainRightRef={openCurtainRightRef}
-          heroFirstNameRef={heroFirstNameRef}
-          heroAmpersandRef={heroAmpersandRef}
-          heroSecondNameRef={heroSecondNameRef}
-          heroDateRef={heroDateRef}
-        />
+        <div className="@container w-full">
+          <CurtainHero
+            couple={invitationData.couple}
+            wedding={invitationData.wedding}
+            closedCurtainLeftRef={closedCurtainLeftRef}
+            closedCurtainRightRef={closedCurtainRightRef}
+            openCurtainLeftRef={openCurtainLeftRef}
+            openCurtainRightRef={openCurtainRightRef}
+            heroFirstNameRef={heroFirstNameRef}
+            heroAmpersandRef={heroAmpersandRef}
+            heroSecondNameRef={heroSecondNameRef}
+            heroDateRef={heroDateRef}
+          />
 
-        <WelcomeSection welcome={invitationData.welcome} />
+          <WelcomeSection welcome={invitationData.welcome} />
 
-        <CountdownSection wedding={invitationData.wedding} />
+          <CountdownSection wedding={invitationData.wedding} />
+
+          <FormalInvitationSection formalInvitation={invitationData.formalInvitation} />
+        </div>
       </main>
     </div>
   );

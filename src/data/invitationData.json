@@ -21,6 +21,14 @@
     "titleLine2": "to our wedding",
     "message": "We are so excited to celebrate this magical day with you, surrounded by those we love."
   },
+  "formalInvitation": {
+    "leadLine": "Together with their families",
+    "firstPerson": "Grooom",
+    "conjunction": "and",
+    "secondPerson": "Briide",
+    "inviteLine": "invite you to celebrate their marriage",
+    "dateLine": "Saturday, 12 June 2027"
+  },
   "stage3Placeholder": {
     "kicker": "Countdown",
     "subtitle": "Continuous tapestry ready for Stage 3"

@@ -13,7 +13,7 @@ export function CurtainHero({
   return (
     <section
       aria-label="Wedding invitation hero"
-      className="@container relative flex min-h-[100dvh] w-full flex-col justify-between sm:min-h-[195vw] xl:min-h-[100dvh]"
+      className="relative flex min-h-[205cqi] w-full flex-col justify-between"
     >
       {/* LAYER 0 (VERY BACK): 3D Hand-Embroidered French Chateau Villa shifted down so only the top of the roses peeks at 100dvh */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex translate-y-[14%] items-end justify-center">
@@ -35,8 +35,8 @@ export function CurtainHero({
         }}
       />
 
-      {/* LAYER 2 (OVER PHOTO & SHADOW — no overflow-hidden clipping the curtain drop-shadows!) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[56dvh] max-h-[510px] min-h-[370px] sm:h-[110cqi] sm:max-h-none xl:h-[56dvh] xl:max-h-[510px]">
+      {/* LAYER 2 (OVER PHOTO & SHADOW — locked to container width so curtains never shift on scroll/resize) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[112cqi]">
         {/* Open Tied-Back Left Curtain — slimmer (33%), pinned flush left, realistic 3D shadow cast OVER the scene */}
         <div
           ref={openCurtainLeftRef}
@@ -117,7 +117,7 @@ export function CurtainHero({
       </div>
 
       {/* LAYER 3 (TOP): Letterpress Debossed Live HTML Typography */}
-      <div className="relative z-30 flex flex-1 flex-col items-center justify-center px-10 pt-[16dvh] pb-[45dvh] text-center sm:pt-[32cqi] sm:pb-[92cqi] xl:pt-[16dvh] xl:pb-[45dvh]">
+      <div className="relative z-30 flex flex-1 flex-col items-center justify-center px-[8cqi] pt-[33cqi] pb-[92cqi] text-center">
         <h1 className="flex flex-col items-center leading-[1.06] font-medium">
           <span
             ref={heroFirstNameRef}
